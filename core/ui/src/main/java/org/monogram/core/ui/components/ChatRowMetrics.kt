@@ -15,11 +15,11 @@ object ChatRowMetrics {
 
     val AvatarSize = 56.dp
     val AvatarGap = 12.dp
-    val SideInset = 8.dp
+    val SideInset = 12.dp
     val Corner = 16.dp
 
     /** Padding between the row bounds and its content (outer + inner, as the row applies them). */
-    val ContainerPaddingV = 2.dp
+    val ContainerPaddingV = 3.dp
     val ContentPaddingH = 8.dp
     val ContentPaddingV = 6.dp
 

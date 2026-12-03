@@ -91,16 +91,18 @@ private val LightColorScheme = lightColorScheme(
     surfaceContainerHighest = SurfaceContainerHighestLight,
 )
 
+// Sapa shape language: every container carries one sharper bottom-start corner,
+// the same "bubble tail" used by the logo, avatars and message bubbles.
 private val MonogramShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
     small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp),
+    medium = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomEnd = 18.dp, bottomStart = 6.dp),
+    large = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomEnd = 24.dp, bottomStart = 8.dp),
+    extraLarge = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp, bottomEnd = 32.dp, bottomStart = 10.dp),
 )
 
 /**
- * Material 3 Expressive theme. Surfaces stay opaque (no liquid glass).
+ * Sapa theme (Material 3 Expressive base). Dark-first palette with a single lime accent.
  * Motion uses [MotionScheme.expressive] from the installed Material3 artifact.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

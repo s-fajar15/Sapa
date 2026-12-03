@@ -1,9 +1,11 @@
 package org.monogram.feature.chats.ui
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -78,6 +80,7 @@ import org.monogram.core.ui.components.EmojiStatusMark
 import org.monogram.core.ui.components.OutgoingStatusMark
 import org.monogram.core.ui.components.PeerAvatar
 import org.monogram.core.ui.components.PeerPresence
+import org.monogram.core.ui.components.pressScale
 import org.monogram.core.ui.components.ServiceAvatar
 import org.monogram.core.ui.components.SponsorBadge
 import org.monogram.core.ui.components.TypingDots
@@ -616,28 +619,35 @@ private fun ChatRowContainer(
     onLongClick: (() -> Unit)? = null,
     content: @Composable RowScope.() -> Unit,
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val indication = LocalIndication.current
     val clickModifier = if (selectingRecipient) {
         Modifier.toggleable(
             value = selected,
+            interactionSource = interactionSource,
+            indication = indication,
             enabled = enabled,
             role = Role.Checkbox,
             onValueChange = { onClick() },
         )
     } else {
         Modifier.combinedClickable(
+            interactionSource = interactionSource,
+            indication = indication,
             onClick = onClick,
             onLongClick = onLongClick,
         )
     }
     Row(
         modifier = modifier
+            .pressScale(interactionSource)
             .fillMaxWidth()
             .heightIn(min = ChatRowHeight)
             .padding(
                 horizontal = ChatRowSideInset,
                 vertical = ChatRowMetrics.ContainerPaddingV,
             )
-            .clip(RoundedCornerShape(ChatRowCorner))
+            .clip(MaterialTheme.shapes.large)
             .background(
                 if (selected) {
                     if (selectingRecipient) {
@@ -646,7 +656,7 @@ private fun ChatRowContainer(
                         MaterialTheme.colorScheme.surfaceContainerHighest
                     }
                 } else {
-                    Color.Transparent
+                    MaterialTheme.colorScheme.surfaceContainer
                 },
             )
             .then(clickModifier)

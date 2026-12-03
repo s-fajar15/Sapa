@@ -82,9 +82,9 @@ internal fun messageShape(
     joinsMessageAbove: Boolean,
     joinsMessageBelow: Boolean,
 ): RoundedCornerShape {
-    val cornerRadius = 18.dp
-    val smallCorner = 4.dp
-    val tailCorner = 2.dp
+    val cornerRadius = 20.dp
+    val smallCorner = 5.dp
+    val tailCorner = 6.dp
     return if (outgoing) {
         RoundedCornerShape(
             topStart = cornerRadius,

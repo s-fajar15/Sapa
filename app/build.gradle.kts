@@ -60,7 +60,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "org.monogram"
+        applicationId = "app.sapa.chat"
         minSdk = 24
         targetSdk = 37
         versionCode = appVersionCode
@@ -151,7 +151,7 @@ androidComponents {
                     ?.identifier
                     ?: targetAbiProp?.takeIf { it.isNotBlank() }
                     ?: "universal"
-            output.outputFileName.set("monogram-$abi-$appVersionName-$buildType.apk")
+            output.outputFileName.set("sapa-$abi-$appVersionName-$buildType.apk")
         }
     }
 }

@@ -42,7 +42,7 @@
     <string name="chats_search_retry">Yeniden dene</string>
     <string name="chats_muted">Sessize alındı</string>
     <string name="chats_pinned">Sabitlendi</string>
-    <string name="chats_brand">Monogram</string>
+    <string name="chats_brand">Sapa</string>
     <string name="chats_waiting_network">Ağ bekleniyor</string>
     <string name="chats_connecting_to_proxy">Proxy sunucusuna bağlanılıyor…</string>
     <string name="chats_yesterday">Dün</string>

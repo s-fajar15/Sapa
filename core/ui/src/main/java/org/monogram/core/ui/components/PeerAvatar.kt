@@ -56,10 +56,11 @@ fun ServiceAvatar(
     modifier: Modifier = Modifier,
     size: Dp = 52.dp,
 ) {
+    val shape = remember(size) { avatarShape(size) }
     Box(
         modifier = modifier
             .size(size)
-            .clip(CircleShape)
+            .clip(shape)
             .background(MaterialTheme.colorScheme.primary),
         contentAlignment = Alignment.Center,
     ) {
@@ -109,6 +110,7 @@ fun PeerAvatar(
     previewBytes: ByteArray? = null,
     placeholder: Painter? = null,
 ) {
+    val shape = remember(size) { avatarShape(size) }
     val initial = remember(title) { peerInitials(title) }
     val avatarBg = remember(title) {
         org.monogram.core.ui.ColorUtils.generateColorFromHash(title)
@@ -116,7 +118,7 @@ fun PeerAvatar(
     Box(
         modifier = modifier
             .size(size)
-            .clip(CircleShape)
+            .clip(shape)
             .background(avatarBg.copy(alpha = 0.22f)),
         contentAlignment = Alignment.Center,
     ) {
@@ -144,7 +146,7 @@ fun PeerAvatar(
                     file = file,
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(CircleShape),
+                        .clip(shape),
                     crop = true,
                 )
             } else {
@@ -157,7 +159,7 @@ fun PeerAvatar(
                     contentDescription = null,
                     modifier = Modifier
                         .fillMaxSize()
-                        .clip(CircleShape),
+                        .clip(shape),
                     contentScale = ContentScale.Crop,
                 )
             }
@@ -171,7 +173,7 @@ fun PeerAvatar(
                 contentDescription = null,
                 modifier = Modifier
                     .fillMaxSize()
-                    .clip(CircleShape),
+                    .clip(shape),
                 contentScale = ContentScale.Crop,
             )
         }

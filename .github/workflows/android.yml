@@ -102,13 +102,13 @@ jobs:
       - name: Stage APKs
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/monogram-*-debug.apk dist/
-          cp app/build/outputs/apk/release/monogram-*-release.apk dist/
+          cp app/build/outputs/apk/debug/sapa-*-debug.apk dist/
+          cp app/build/outputs/apk/release/sapa-*-release.apk dist/
           ls -l dist
-          ls dist/monogram-universal-*-debug.apk >/dev/null
-          ls dist/monogram-armeabi-v7a-*-debug.apk >/dev/null
-          ls dist/monogram-universal-*-release.apk >/dev/null
-          ls dist/monogram-armeabi-v7a-*-release.apk >/dev/null
+          ls dist/sapa-universal-*-debug.apk >/dev/null
+          ls dist/sapa-armeabi-v7a-*-debug.apk >/dev/null
+          ls dist/sapa-universal-*-release.apk >/dev/null
+          ls dist/sapa-armeabi-v7a-*-release.apk >/dev/null
 
       - name: Version stamp
         id: ver
@@ -124,56 +124,56 @@ jobs:
       - name: Upload debug armeabi-v7a
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-debug-armeabi-v7a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-armeabi-v7a-*-debug.apk
+          name: sapa-debug-armeabi-v7a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-armeabi-v7a-*-debug.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload debug arm64-v8a
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-debug-arm64-v8a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-arm64-v8a-*-debug.apk
+          name: sapa-debug-arm64-v8a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-arm64-v8a-*-debug.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload debug x86_64
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-debug-x86_64-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-x86_64-*-debug.apk
+          name: sapa-debug-x86_64-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-x86_64-*-debug.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload debug universal
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-debug-universal-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-universal-*-debug.apk
+          name: sapa-debug-universal-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-universal-*-debug.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload release armeabi-v7a
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-release-armeabi-v7a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-armeabi-v7a-*-release.apk
+          name: sapa-release-armeabi-v7a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-armeabi-v7a-*-release.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload release arm64-v8a
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-release-arm64-v8a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-arm64-v8a-*-release.apk
+          name: sapa-release-arm64-v8a-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-arm64-v8a-*-release.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload release x86_64
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-release-x86_64-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-x86_64-*-release.apk
+          name: sapa-release-x86_64-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-x86_64-*-release.apk
           if-no-files-found: error
           retention-days: 14
       - name: Upload release universal
         uses: actions/upload-artifact@v6
         with:
-          name: monogram-release-universal-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
-          path: dist/monogram-universal-*-release.apk
+          name: sapa-release-universal-${{ steps.ver.outputs.name }}-${{ steps.ver.outputs.code }}-${{ steps.ver.outputs.sha }}
+          path: dist/sapa-universal-*-release.apk
           if-no-files-found: error
           retention-days: 14
