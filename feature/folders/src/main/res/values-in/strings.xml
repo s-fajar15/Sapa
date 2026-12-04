@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="folders_title">Folder</string>
+    <string name="folders_back">Kembali</string>
+    <string name="folders_refresh">Segarkan</string>
+    <string name="folders_loading">Memuat folder</string>
+    <string name="folders_empty">Tidak ada folder</string>
+    <string name="folders_list_heading">Folder obrolan</string>
+    <string name="folders_all_chats">Semua Obrolan</string>
+    <string name="folders_pinned">Folder tersemat</string>
+    <string name="folders_reorder">Atur ulang urutan folder</string>
+    <string name="folders_add">Tambah folder</string>
+    <string name="folders_new">Folder baru</string>
+    <string name="folders_chat_count">%1$d obrolan</string>
+    <string name="folders_save">Simpan</string>
+    <string name="folders_search_chats">Cari obrolan</string>
+    <string name="folders_clear_search">Hapus pencarian</string>
+    <string name="folders_include_empty">Cari untuk menambahkan obrolan</string>
+    <string name="folders_exclude_empty">Cari obrolan untuk dikecualikan</string>
+    <string name="folders_delete">Hapus folder</string>
+    <string name="folders_name">Nama folder</string>
+    <string name="folders_emoji">Emoji folder</string>
+    <string name="folders_include_types">Sertakan jenis obrolan</string>
+    <string name="folders_include_contacts">Kontak</string>
+    <string name="folders_include_non_contacts">Bukan kontak</string>
+    <string name="folders_include_groups">Grup</string>
+    <string name="folders_include_channels">Kanal</string>
+    <string name="folders_include_bots">Bot</string>
+    <string name="folders_exclude">Kecualikan</string>
+    <string name="folders_exclude_muted">Dibisukan</string>
+    <string name="folders_exclude_read">Sudah dibaca</string>
+    <string name="folders_exclude_archived">Diarsipkan</string>
+    <string name="folders_include_chats">Obrolan yang disertakan</string>
+    <string name="folders_exclude_chats">Obrolan yang dikecualikan</string>
+    <string name="folders_show_all_chats">Tampilkan folder Semua Obrolan</string>
+    <string name="folders_show_all_chats_sub">Tampilkan tab Semua Obrolan di baris folder</string>
+</resources>

@@ -881,6 +881,7 @@ private fun FloatingFolderBar(
 ) {
     val context = LocalContext.current
     val miniPlayerPad = if (MediaPlaybackHolder.session(context).showsMiniPlayer()) 72.dp else 0.dp
+    // Sapa glass dock: translucent layer + hairline edge, list scrolls underneath.
     val barColor = MaterialTheme.colorScheme.surfaceContainerHigh
     Surface(
         modifier = modifier
@@ -890,8 +891,12 @@ private fun FloatingFolderBar(
             .padding(start = 12.dp, end = 12.dp, bottom = 12.dp + miniPlayerPad),
         shape = MaterialTheme.shapes.extraLarge,
         color = barColor,
-        tonalElevation = 3.dp,
-        shadowElevation = 6.dp,
+        border = androidx.compose.foundation.BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f),
+        ),
+        tonalElevation = 0.dp,
+        shadowElevation = 12.dp,
     ) {
         Box {
             FolderChipRow(
