@@ -231,5 +231,5 @@ fun TelegramError.toUiMessage(remainingFloodSeconds: Int? = null): String = when
     TelegramError.Kind.NotAcceptable,
     TelegramError.Kind.Internal,
     TelegramError.Kind.Generic,
-    -> stringResource(R.string.status_generic)
+    -> stringResource(R.string.status_generic) + " ($httpCode $type)"
 }
