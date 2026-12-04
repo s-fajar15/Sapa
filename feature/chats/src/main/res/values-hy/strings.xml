@@ -81,4 +81,7 @@
     <string name="chats_preview_story">Պատմություն</string>
     <string name="chats_preview_live_stream">Ուղիղ հեռարձակում</string>
     <string name="chats_load_more">Բեռնել ավելին</string>
+    <string name="chats_dock_chats">Չատեր</string>
+    <string name="chats_dock_folders">Թղթապանակներ</string>
+    <string name="chats_dock_me">Ես</string>
 </resources>

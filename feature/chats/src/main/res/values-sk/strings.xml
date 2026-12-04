@@ -85,4 +85,7 @@
     <string name="chats_preview_story">Príbeh</string>
     <string name="chats_preview_live_stream">Živé vysielanie</string>
     <string name="chats_load_more">Načítať ďalších</string>
+    <string name="chats_dock_chats">Chaty</string>
+    <string name="chats_dock_folders">Priečinky</string>
+    <string name="chats_dock_me">Ja</string>
 </resources>

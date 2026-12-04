@@ -85,4 +85,7 @@
     <string name="chats_preview_story">Історія</string>
     <string name="chats_preview_live_stream">Пряма трансляція</string>
     <string name="chats_load_more">Завантажити ще</string>
+    <string name="chats_dock_chats">Чати</string>
+    <string name="chats_dock_folders">Папки</string>
+    <string name="chats_dock_me">Я</string>
 </resources>

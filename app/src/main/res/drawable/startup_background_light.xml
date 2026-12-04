@@ -7,8 +7,8 @@
     </item>
 
     <item
-        android:width="72dp"
-        android:height="72dp"
-        android:drawable="@drawable/splash_logo_monochrome"
+        android:width="88dp"
+        android:height="88dp"
+        android:drawable="@drawable/splash_bubble"
         android:gravity="center" />
 </layer-list>

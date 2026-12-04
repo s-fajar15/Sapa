@@ -1,5 +1,10 @@
 package org.monogram.core.ui.components
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -10,12 +15,12 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -33,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
@@ -169,6 +175,24 @@ private fun FolderChip(
             Modifier.onLongPressOnly { latestOnLongPress.value?.invoke(latestFolder.value) }
         }
     }
+    // Sapa chip: lime pill when selected, quiet layer otherwise. Colour cross-fades and the
+    // chip pops with a short spring when it becomes selected.
+    val scheme = MaterialTheme.colorScheme
+    val container by animateColorAsState(
+        targetValue = if (selected) scheme.primaryContainer else scheme.surfaceContainerHigh,
+        animationSpec = tween(220),
+        label = "chipContainer",
+    )
+    val content by animateColorAsState(
+        targetValue = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+        animationSpec = tween(220),
+        label = "chipContent",
+    )
+    val pop by animateFloatAsState(
+        targetValue = if (selected) 1f else 0.97f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "chipPop",
+    )
     FilterChip(
         selected = selected,
         onClick = { onSelect(folder.id) },
@@ -179,17 +203,19 @@ private fun FolderChip(
                 overflow = TextOverflow.Ellipsis,
             )
         },
-        modifier = longPress,
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
-        leadingIcon = if (selected) {
-            { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
-        } else {
-            null
+        modifier = longPress.graphicsLayer {
+            scaleX = pop
+            scaleY = pop
         },
+        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomEnd = 16.dp, bottomStart = 5.dp),
+        border = null,
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = container,
+            labelColor = content,
+            selectedContainerColor = container,
+            selectedLabelColor = content,
+            selectedLeadingIconColor = content,
+        ),
         trailingIcon = if (folder.showsBadge && (folder.unread > 0 || folder.mutedUnread > 0)) {
             {
                 UnreadCountRow(

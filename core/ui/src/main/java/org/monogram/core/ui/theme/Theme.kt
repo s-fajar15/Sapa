@@ -2,8 +2,11 @@ package org.monogram.core.ui.theme
 
 import android.app.Activity
 import android.os.Build
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
@@ -15,6 +18,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
@@ -139,10 +143,51 @@ fun MonogramTheme(
     }
 
     MaterialTheme(
-        colorScheme = targetScheme,
+        colorScheme = targetScheme.animated(),
         typography = Typography,
         shapes = MonogramShapes,
         motionScheme = motionScheme,
         content = content,
     )
 }
+
+@Composable
+private fun animatedColor(target: Color): Color =
+    animateColorAsState(targetValue = target, animationSpec = tween(450), label = "themeColor").value
+
+/** Cross-fades every colour over 450 ms when the scheme changes (light/dark, accent). */
+@Composable
+private fun ColorScheme.animated(): ColorScheme = copy(
+    primary = animatedColor(primary),
+    onPrimary = animatedColor(onPrimary),
+    primaryContainer = animatedColor(primaryContainer),
+    onPrimaryContainer = animatedColor(onPrimaryContainer),
+    inversePrimary = animatedColor(inversePrimary),
+    secondary = animatedColor(secondary),
+    onSecondary = animatedColor(onSecondary),
+    secondaryContainer = animatedColor(secondaryContainer),
+    onSecondaryContainer = animatedColor(onSecondaryContainer),
+    tertiary = animatedColor(tertiary),
+    onTertiary = animatedColor(onTertiary),
+    tertiaryContainer = animatedColor(tertiaryContainer),
+    onTertiaryContainer = animatedColor(onTertiaryContainer),
+    background = animatedColor(background),
+    onBackground = animatedColor(onBackground),
+    surface = animatedColor(surface),
+    onSurface = animatedColor(onSurface),
+    surfaceVariant = animatedColor(surfaceVariant),
+    onSurfaceVariant = animatedColor(onSurfaceVariant),
+    inverseSurface = animatedColor(inverseSurface),
+    inverseOnSurface = animatedColor(inverseOnSurface),
+    error = animatedColor(error),
+    onError = animatedColor(onError),
+    errorContainer = animatedColor(errorContainer),
+    onErrorContainer = animatedColor(onErrorContainer),
+    outline = animatedColor(outline),
+    outlineVariant = animatedColor(outlineVariant),
+    surfaceContainerLowest = animatedColor(surfaceContainerLowest),
+    surfaceContainerLow = animatedColor(surfaceContainerLow),
+    surfaceContainer = animatedColor(surfaceContainer),
+    surfaceContainerHigh = animatedColor(surfaceContainerHigh),
+    surfaceContainerHighest = animatedColor(surfaceContainerHighest),
+)

@@ -79,4 +79,7 @@
     <string name="chats_preview_story">ストーリー</string>
     <string name="chats_preview_live_stream">ライブ配信</string>
     <string name="chats_load_more">さらに読み込む</string>
+    <string name="chats_dock_chats">チャット</string>
+    <string name="chats_dock_folders">フォルダ</string>
+    <string name="chats_dock_me">自分</string>
 </resources>

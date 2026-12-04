@@ -81,4 +81,7 @@
     <string name="chats_preview_story">Story</string>
     <string name="chats_preview_live_stream">Transmissão ao vivo</string>
     <string name="chats_load_more">Carregar mais</string>
+    <string name="chats_dock_chats">Chats</string>
+    <string name="chats_dock_folders">Pastas</string>
+    <string name="chats_dock_me">Eu</string>
 </resources>

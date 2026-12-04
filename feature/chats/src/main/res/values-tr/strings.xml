@@ -81,4 +81,7 @@
     <string name="chats_preview_story">Hikâye</string>
     <string name="chats_preview_live_stream">Canlı yayın</string>
     <string name="chats_load_more">Daha fazla yükle</string>
+    <string name="chats_dock_chats">Sohbetler</string>
+    <string name="chats_dock_folders">Klasörler</string>
+    <string name="chats_dock_me">Ben</string>
 </resources>

@@ -79,4 +79,7 @@
     <string name="chats_preview_story">Cerita</string>
     <string name="chats_preview_live_stream">Siaran langsung</string>
     <string name="chats_load_more">Muat lebih banyak</string>
+    <string name="chats_dock_chats">Chat</string>
+    <string name="chats_dock_folders">Folder</string>
+    <string name="chats_dock_me">Saya</string>
 </resources>

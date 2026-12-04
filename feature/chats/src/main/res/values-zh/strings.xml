@@ -79,4 +79,7 @@
     <string name="chats_preview_story">故事</string>
     <string name="chats_preview_live_stream">直播</string>
     <string name="chats_load_more">加载更多</string>
+    <string name="chats_dock_chats">聊天</string>
+    <string name="chats_dock_folders">文件夹</string>
+    <string name="chats_dock_me">我</string>
 </resources>

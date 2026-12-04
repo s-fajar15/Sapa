@@ -826,6 +826,16 @@ fun ChatsContent(
                                 modifier = Modifier.align(Alignment.BottomCenter),
                             )
                         }
+                        if (!foldersAtBottom && !archive && !searchOpen && !selectingRecipient) {
+                            SapaDock(
+                                chatsLabel = stringResource(R.string.chats_dock_chats),
+                                foldersLabel = stringResource(R.string.chats_dock_folders),
+                                meLabel = stringResource(R.string.chats_dock_me),
+                                onFolders = stableOpenFolders,
+                                onMe = component::onOpenSettings,
+                                modifier = Modifier.align(Alignment.BottomCenter),
+                            )
+                        }
                     }
                 }
             }

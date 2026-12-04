@@ -81,4 +81,7 @@
     <string name="chats_preview_story">Story</string>
     <string name="chats_preview_live_stream">Live stream</string>
     <string name="chats_load_more">Load more</string>
+    <string name="chats_dock_chats">Chats</string>
+    <string name="chats_dock_folders">Folders</string>
+    <string name="chats_dock_me">Me</string>
 </resources>

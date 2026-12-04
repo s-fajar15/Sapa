@@ -1,5 +1,6 @@
 package org.monogram.feature.auth.ui
 
+import org.monogram.core.ui.components.SapaLogo
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
@@ -254,6 +255,16 @@ fun AuthScreen(
                     generation = state.loadingUi.generation,
                 )
                 Spacer(modifier = Modifier.height(24.dp))
+                if (step == 0) {
+                    SapaLogo(size = 72.dp)
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = "Sapa",
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Spacer(modifier = Modifier.height(20.dp))
+                }
                 AuthStepIndicator(step = step, motion = motion)
                 Spacer(modifier = Modifier.height(28.dp))
                 AnimatedContent(

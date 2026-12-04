@@ -1,5 +1,7 @@
 package org.monogram.feature.chats.ui
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -223,7 +225,7 @@ internal fun ChatsLazyList(
         state = listState,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
-            bottom = 8.dp + miniPlayerPad + (if (foldersAtBottom && !archive && !searchOpen) 72.dp else 0.dp) + WindowInsets.navigationBars.asPaddingValues()
+            bottom = 8.dp + miniPlayerPad + (if (!archive && !searchOpen) (if (foldersAtBottom) 72.dp else 88.dp) else 0.dp) + WindowInsets.navigationBars.asPaddingValues()
                 .calculateBottomPadding(),
         ),
     ) {
@@ -313,7 +315,11 @@ internal fun ChatsLazyList(
                 onMarkUnread = onMarkUnread,
                 markReadLabel = markReadLabel,
                 markUnreadLabel = markUnreadLabel,
-                modifier = Modifier,
+                modifier = Modifier.animateItem(
+                    fadeInSpec = tween(240),
+                    placementSpec = spring(dampingRatio = 0.85f, stiffness = 420f),
+                    fadeOutSpec = tween(120),
+                ),
             )
         }
         if (!searching && !loading && hasMore && error == null) {
@@ -403,7 +409,7 @@ internal fun ChatListItem(
         { onToggleRecipient(latestChat.value.id.value) }
     }
     val recipientSelectable = recipientSelectionEnabled && canSelectRecipient
-    Box {
+    Box(modifier) {
         ChatRow(
             chat = chat,
             selected = if (selectingRecipient) recipientSelected else selected,
@@ -416,7 +422,7 @@ internal fun ChatListItem(
             texts = texts,
             onClick = if (selectingRecipient) onToggleThisRecipient else onOpenThisChat,
             onAvatarClick = if (selectingRecipient) null else onOpenThisAvatar,
-            modifier = modifier,
+            modifier = Modifier,
             onLongClick = if (selectingRecipient) null else onThisRowMenu,
         )
         if (!selectingRecipient) {
